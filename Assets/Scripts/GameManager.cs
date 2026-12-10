@@ -1,7 +1,7 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
-
 {
     public enum GameState
     {
@@ -10,22 +10,30 @@ public class GameManager : MonoBehaviour
         Talking,
         Upgrade,
         GameOver
-    }  
+    }
 
     public GameState currentState = GameState.Pickup;
     public int loopNumber = 1;
+    public static int totalScore = 0;
+
     public GameObject goalPrefab;
+
     private GameObject currentGoal;
+
     public float timeRemaining;
+
     private float previousDeliveryTime;
     private float previousDeliveryDistance;
+
     private Vector3 previousDeliveryPosition;
     private Vector3 pickupPosition;
     private Vector3 deliveryPosition;
-    private bool timerActive = false;   
-    private int failureCount = 0;
-    private bool skipPickupTimer = false; 
 
+    private bool timerActive = false;
+    private int failureCount = 0;
+    private bool skipPickupTimer = false;
+
+    private DialogueManager dialogueManager;
 
     public Transform[] cityPizzas;
     public Transform[] suburbPizzas;
@@ -41,16 +49,20 @@ public class GameManager : MonoBehaviour
     private int deliveryArea = 0;
 
 
-
     void Start()
     {
+        totalScore = 0;
         currentState = GameState.Pickup;
+
+        dialogueManager = FindFirstObjectByType<DialogueManager>();
+
         Debug.Log("Loop: " + loopNumber);
         Debug.Log("Current State: " + currentState);
+        Debug.Log("Total Score: " + totalScore);
 
         SpawnGoal();
-
     }
+
 
     void Update()
     {
@@ -62,7 +74,9 @@ public class GameManager : MonoBehaviour
             {
                 timeRemaining = 0;
                 timerActive = false;
+
                 Debug.Log("Time ran out!");
+
                 HandleFailure();
             }
         }
@@ -71,7 +85,6 @@ public class GameManager : MonoBehaviour
 
     void StartPickupTimer()
     {
-        
         if (loopNumber == 1 || skipPickupTimer)
         {
             timerActive = false;
@@ -80,8 +93,10 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-
-        float distance = Vector3.Distance(previousDeliveryPosition, pickupPosition);
+        float distance = Vector3.Distance(
+            previousDeliveryPosition,
+            pickupPosition
+        );
 
         timeRemaining = distance + 30f;
 
@@ -93,13 +108,15 @@ public class GameManager : MonoBehaviour
         timerActive = true;
 
         Debug.Log("Pickup Timer: " + timeRemaining);
-
     }
 
 
     void StartDeliveryTimer()
     {
-        float distance = Vector3.Distance(pickupPosition, deliveryPosition);
+        float distance = Vector3.Distance(
+            pickupPosition,
+            deliveryPosition
+        );
 
         if (loopNumber == 1)
         {
@@ -117,10 +134,10 @@ public class GameManager : MonoBehaviour
 
         previousDeliveryDistance = distance;
         previousDeliveryTime = timeRemaining;
+
         timerActive = true;
 
         Debug.Log("Delivery Timer: " + timeRemaining);
-
     }
 
 
@@ -139,23 +156,25 @@ public class GameManager : MonoBehaviour
 
             skipPickupTimer = true;
             loopNumber++;
+
             currentState = GameState.Pickup;
+
             SpawnGoal();
         }
         else
         {
             Debug.Log("Game Over!");
+
             currentState = GameState.GameOver;
+            timerActive = false;
 
             if (currentGoal != null)
             {
                 Destroy(currentGoal);
             }
 
-
+            SceneManager.LoadScene("gameOver");
         }
-
-
     }
 
 
@@ -169,12 +188,24 @@ public class GameManager : MonoBehaviour
         if (currentState == GameState.Pickup)
         {
             currentState = GameState.Delivery;
+
             SpawnGoal();
         }
-        
+
         else if (currentState == GameState.Delivery)
         {
+            // Calculate points for successful delivery
+            int pointsEarned = Mathf.RoundToInt(
+                timeRemaining * loopNumber * loopNumber * 100f
+            );
+
+            totalScore += pointsEarned;
+
+            Debug.Log("Points Earned: " + pointsEarned);
+            Debug.Log("Total Score: " + totalScore);
+
             timerActive = false;
+
             previousDeliveryPosition = deliveryPosition;
 
             if (currentArea != deliveryArea)
@@ -183,22 +214,36 @@ public class GameManager : MonoBehaviour
             }
 
             currentArea = deliveryArea;
+
             currentState = GameState.Talking;
+
+            if (dialogueManager != null)
+            {
+                dialogueManager.BeginDialogue();
+            }
+            else
+            {
+                Debug.LogError("DialogueManager not found!");
+            }
         }
 
         else if (currentState == GameState.Talking)
         {
             Debug.Log("conversation over!");
+
             currentState = GameState.Upgrade;
-            NextState();
         }
 
         else if (currentState == GameState.Upgrade)
         {
             Debug.Log("update over!");
+
             loopNumber++;
+
             currentState = GameState.Pickup;
+
             Debug.Log("Loop: " + loopNumber);
+
             SpawnGoal();
         }
     }
@@ -217,27 +262,32 @@ public class GameManager : MonoBehaviour
             position = GetRandomDeliveryPosition();
         }
 
-        currentGoal = Instantiate(goalPrefab, position, Quaternion.identity);
+        currentGoal = Instantiate(
+            goalPrefab,
+            position,
+            Quaternion.identity
+        );
+
+        // Assign the correct goal state
+        GoalArea goalArea = currentGoal.GetComponent<GoalArea>();
+
+        if (goalArea != null)
+        {
+            goalArea.goalState = currentState;
+        }
 
         if (currentState == GameState.Pickup)
         {
             pickupPosition = position;
             StartPickupTimer();
         }
-
-        
         else if (currentState == GameState.Delivery)
         {
             deliveryPosition = position;
             SetDeliveryArea(position);
             StartDeliveryTimer();
         }
-
-
-
-
     }
-
 
 
     Vector3 GetRandomPickupPosition()
@@ -258,15 +308,17 @@ public class GameManager : MonoBehaviour
         }
 
         int randomIndex = Random.Range(0, locations.Length);
+
         return locations[randomIndex].position;
     }
 
-    
+
     Vector3 GetRandomDeliveryPosition()
     {
         if (loopNumber == 1)
         {
             int index = Random.Range(0, cityHouses.Length);
+
             return cityHouses[index].position;
         }
 
@@ -276,15 +328,18 @@ public class GameManager : MonoBehaviour
 
         cityHouses.CopyTo(allHouses, 0);
         suburbHouses.CopyTo(allHouses, cityHouses.Length);
-        countryHouses.CopyTo(allHouses, cityHouses.Length + suburbHouses.Length);
+        countryHouses.CopyTo(
+            allHouses,
+            cityHouses.Length + suburbHouses.Length
+        );
 
-        
         int validCount = 0;
 
         for (int i = 0; i < allHouses.Length; i++)
         {
             float distance = Vector3.Distance(
-                pickupPosition, allHouses[i].position
+                pickupPosition,
+                allHouses[i].position
             );
 
             if (Mathf.Abs(distance - previousDeliveryDistance) <= 10f)
@@ -300,7 +355,8 @@ public class GameManager : MonoBehaviour
             for (int i = 0; i < allHouses.Length; i++)
             {
                 float distance = Vector3.Distance(
-                    pickupPosition, allHouses[i].position
+                    pickupPosition,
+                    allHouses[i].position
                 );
 
                 if (Mathf.Abs(distance - previousDeliveryDistance) <= 10f)
@@ -315,17 +371,19 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        
         int closest = 0;
         float smallestDifference = Mathf.Infinity;
 
         for (int i = 0; i < allHouses.Length; i++)
         {
             float distance = Vector3.Distance(
-                pickupPosition, allHouses[i].position
+                pickupPosition,
+                allHouses[i].position
             );
 
-            float difference = Mathf.Abs(distance - previousDeliveryDistance);
+            float difference = Mathf.Abs(
+                distance - previousDeliveryDistance
+            );
 
             if (difference < smallestDifference)
             {
@@ -334,9 +392,11 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        Debug.LogWarning("No delivery location meets the distance rule.");
-        return allHouses[closest].position;
+        Debug.LogWarning(
+            "No delivery location meets the distance rule."
+        );
 
+        return allHouses[closest].position;
     }
 
 
@@ -373,6 +433,7 @@ public class GameManager : MonoBehaviour
             currentArea = 0;
             sameAreaCount = 0;
             differentPickupArea = false;
+
             return;
         }
 
@@ -397,14 +458,5 @@ public class GameManager : MonoBehaviour
         }
 
         differentPickupArea = (currentArea != oldArea);
-
     }
-
-
-
-
-
-
-
 }
-
