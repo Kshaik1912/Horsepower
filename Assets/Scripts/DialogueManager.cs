@@ -34,6 +34,12 @@ public class DialogueManager : MonoBehaviour
     public TMP_Text characterNameText;
     public TMP_Text dialogueText;
     public GameObject gameplayPanel;
+    public GameObject u_button1;
+    public GameObject u_button2;
+    public GameObject u_button3;
+    public GameObject u_button4;    
+    public GameObject u_button5;
+    public TMP_Text upgradeText;
 
     [Header("Unnamed Characters")]
     public string unnamedCharacterName = "Customer";
@@ -67,6 +73,28 @@ public class DialogueManager : MonoBehaviour
 
         if (dialoguePanel != null)
             dialoguePanel.SetActive(false);
+    }
+
+    public void Upgrade_System(int x){
+        gameManager.upgrade_num = x;
+    }
+
+    public void Upgrade_System_On(){
+        u_button1.SetActive(true);
+        u_button2.SetActive(true);
+        u_button3.SetActive(true);
+        u_button4.SetActive(true);
+        u_button5.SetActive(true);
+        upgradeText.gameObject.SetActive(true);
+    }
+
+    public void Upgrade_System_Off(){
+        u_button1.SetActive(false);
+        u_button2.SetActive(false);
+        u_button3.SetActive(false);
+        u_button4.SetActive(false);
+        u_button5.SetActive(false);
+        upgradeText.gameObject.SetActive(false);
     }
 
     public void BeginDialogue()
