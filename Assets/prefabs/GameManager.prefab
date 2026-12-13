@@ -47,3 +47,15 @@ MonoBehaviour:
   currentState: 0
   loopNumber: 1
   goalPrefab: {fileID: 2860876273890673006, guid: 8a2657e29bcdf834d8bb608e99b2222f, type: 3}
+  timeRemaining: 0
+  horsemovement: {fileID: 0}
+  upgrade_num: 0
+  cityPizzas:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  suburbPizzas: []
+  countryPizzas: []
+  cityHouses: []
+  suburbHouses: []
+  countryHouses: []
