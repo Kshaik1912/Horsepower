@@ -247,11 +247,6 @@ public class GameManager : MonoBehaviour
 
             dialogueManager.Upgrade_System_On();
 
-            while(upgrade_num >= 5){
-                UpgradeSelect(upgrade_num);
-                Debug.Log("looping");
-            }  
-
             Debug.Log("update over!");
 
             loopNumber++;
@@ -261,8 +256,6 @@ public class GameManager : MonoBehaviour
             Debug.Log("Loop: " + loopNumber);
 
             SpawnGoal();
-
-            NextState();
         }
     }
 
@@ -478,20 +471,20 @@ public class GameManager : MonoBehaviour
         differentPickupArea = (currentArea != oldArea);
     }
 
-    void UpgradeSelect(int x){
+    public void UpgradeSelect(int x){
 
         int upgrade_select = x;
 
         if(upgrade_select == 0){
-            horsemovement.maxSpeed += 3;
+            horsemovement.maxSpeed += 5;
         }else if(upgrade_select == 1){
-            horsemovement.acceleration += 2;
+            horsemovement.acceleration += 4;
         }else if(upgrade_select == 2){
-            horsemovement.deceleration += 2;
+            horsemovement.deceleration += 4;
         }else if(upgrade_select == 3){
-            horsemovement.turnAcceleration += 50;
+            horsemovement.turnAcceleration += 100;
         }else if(upgrade_select == 4){
-            horsemovement.maxTurnSpeed += 50;
+            horsemovement.maxTurnSpeed += 100;
         }
 
         
