@@ -2164,6 +2164,49 @@ PrefabInstance:
       addedObject: {fileID: 1463136962}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
+--- !u!1 &296126875 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7955062701014073805, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
+  m_PrefabInstance: {fileID: 296126874}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &296126876 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6802740506570871457, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
+  m_PrefabInstance: {fileID: 296126874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &296126877 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2708495064035959877, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
+  m_PrefabInstance: {fileID: 296126874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &296126878 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3289367770265166684, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
+  m_PrefabInstance: {fileID: 296126874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!1 &296126879 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3924400184770479534, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
+  m_PrefabInstance: {fileID: 296126874}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &359328694
 GameObject:
   m_ObjectHideFlags: 0
@@ -7507,11 +7550,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 567be3c99fd0a40ae9ad078f14a2e3a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  dialoguePanel: {fileID: 0}
-  characterPortrait: {fileID: 0}
-  characterNameText: {fileID: 0}
-  dialogueText: {fileID: 0}
-  gameplayPanel: {fileID: 0}
+  dialoguePanel: {fileID: 296126879}
+  characterPortrait: {fileID: 296126878}
+  characterNameText: {fileID: 296126877}
+  dialogueText: {fileID: 296126876}
+  gameplayPanel: {fileID: 296126875}
   u_button1: {fileID: 1034604039}
   u_button2: {fileID: 270694983}
   u_button3: {fileID: 1426778751}
