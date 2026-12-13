@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 257a4bdb061bbd7489c93c11a52200a1
+guid: c2ae44924311a7d4bacb0a72e2c92b07
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5681549659241007876
-    second: Decelerate 1_0
+      213: -8949650574022466586
+    second: Decelerate 2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Decelerate 1_0
+      name: Decelerate 2_0
       rect:
         serializedVersion: 2
         x: 54
         y: 18
-        width: 140
-        height: 457
+        width: 141
+        height: 460
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 40b4dcc105be8de40800000000000000
-      internalID: 5681549659241007876
+      spriteID: 6e3258f58347cc380800000000000000
+      internalID: -8949650574022466586
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ce1819ebcd0d7b942b934e337334497e
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Decelerate 1_0: 5681549659241007876
+      Decelerate 2_0: -8949650574022466586
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

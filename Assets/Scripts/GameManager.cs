@@ -476,15 +476,15 @@ public class GameManager : MonoBehaviour
         int upgrade_select = x;
 
         if(upgrade_select == 0){
-            horsemovement.maxSpeed += 5;
+            horsemovement.maxSpeed += 3;
         }else if(upgrade_select == 1){
-            horsemovement.acceleration += 4;
+            horsemovement.acceleration += 2;
         }else if(upgrade_select == 2){
-            horsemovement.deceleration += 4;
+            horsemovement.deceleration += 2;
         }else if(upgrade_select == 3){
-            horsemovement.turnAcceleration += 100;
+            horsemovement.maxSteerAngle += 5;
         }else if(upgrade_select == 4){
-            horsemovement.maxTurnSpeed += 100;
+            horsemovement.turnResponsiveness += 1;
         }
 
         

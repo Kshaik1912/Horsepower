@@ -116,12 +116,12 @@ TextureImporter:
       name: Idle 4_0
       rect:
         serializedVersion: 2
-        x: 61
+        x: 59
         y: 72
         width: 132
         height: 412
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: d2ae98125ab4efd479b489f15a30931a
     internalID: 0
     vertices: []
     indices: 
