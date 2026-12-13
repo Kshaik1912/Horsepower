@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
     public int loopNumber = 1;
     public static int totalScore = 0;
 
-    public GameObject goalPrefab;
+    [SerializeField] private GameObject goalPrefab;
 
     private GameObject currentGoal;
 
@@ -26,8 +26,8 @@ public class GameManager : MonoBehaviour
     private float previousDeliveryDistance;
 
     private Vector3 previousDeliveryPosition;
-    private Vector3 pickupPosition;
-    private Vector3 deliveryPosition;
+    public Vector3 pickupPosition;
+    public Vector3 deliveryPosition;
 
     [SerializeField] private HorseMovement horsemovement;
 
@@ -488,5 +488,13 @@ public class GameManager : MonoBehaviour
         }
 
         
+    }
+
+    public Transform getCurrentGoalTrans(){
+        if(currentGoal == null){
+            return null;
+        }
+
+        return currentGoal.transform;
     }
 }
