@@ -29,11 +29,14 @@ public class GameManager : MonoBehaviour
     private Vector3 pickupPosition;
     private Vector3 deliveryPosition;
 
+    [SerializeField] private HorseMovement horsemovement;
+
     private bool timerActive = false;
     private int failureCount = 0;
     private bool skipPickupTimer = false;
 
     private DialogueManager dialogueManager;
+    public int upgrade_num = 5;
 
     public Transform[] cityPizzas;
     public Transform[] suburbPizzas;
@@ -55,6 +58,8 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Pickup;
 
         dialogueManager = FindFirstObjectByType<DialogueManager>();
+
+        dialogueManager.Upgrade_System_Off();
 
         Debug.Log("Loop: " + loopNumber);
         Debug.Log("Current State: " + currentState);
@@ -236,6 +241,14 @@ public class GameManager : MonoBehaviour
 
         else if (currentState == GameState.Upgrade)
         {
+            dialogueManager.Upgrade_System_On();
+
+            while(upgrade_num >= 5){
+                UpgradeSelect(upgrade_num);
+            }  
+
+            dialogueManager.Upgrade_System_Off();
+
             Debug.Log("update over!");
 
             loopNumber++;
@@ -458,5 +471,24 @@ public class GameManager : MonoBehaviour
         }
 
         differentPickupArea = (currentArea != oldArea);
+    }
+
+    void UpgradeSelect(int x){
+
+        int upgrade_select = x;
+
+        if(upgrade_select == 0){
+            horsemovement.maxSpeed += 1;
+        }else if(upgrade_select == 1){
+            horsemovement.acceleration += 1;
+        }else if(upgrade_select == 2){
+            horsemovement.deceleration += 1;
+        }else if(upgrade_select == 3){
+            horsemovement.turnAcceleration += 10;
+        }else if(upgrade_select == 4){
+            horsemovement.maxTurnSpeed += 50;
+        }
+
+        
     }
 }
