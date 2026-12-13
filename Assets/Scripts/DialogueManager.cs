@@ -77,6 +77,7 @@ public class DialogueManager : MonoBehaviour
 
     public void Upgrade_System(int x){
         gameManager.upgrade_num = x;
+        Upgrade_System_Off();
     }
 
     public void Upgrade_System_On(){

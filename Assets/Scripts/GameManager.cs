@@ -36,7 +36,7 @@ public class GameManager : MonoBehaviour
     private bool skipPickupTimer = false;
 
     private DialogueManager dialogueManager;
-    public int upgrade_num = 5;
+    public int upgrade_num = 6;
 
     public Transform[] cityPizzas;
     public Transform[] suburbPizzas;
@@ -237,17 +237,20 @@ public class GameManager : MonoBehaviour
             Debug.Log("conversation over!");
 
             currentState = GameState.Upgrade;
+
+            NextState();
         }
 
         else if (currentState == GameState.Upgrade)
         {
+            Debug.Log("upgrading");
+
             dialogueManager.Upgrade_System_On();
 
             while(upgrade_num >= 5){
                 UpgradeSelect(upgrade_num);
+                Debug.Log("looping");
             }  
-
-            dialogueManager.Upgrade_System_Off();
 
             Debug.Log("update over!");
 
@@ -258,6 +261,8 @@ public class GameManager : MonoBehaviour
             Debug.Log("Loop: " + loopNumber);
 
             SpawnGoal();
+
+            NextState();
         }
     }
 
@@ -478,13 +483,13 @@ public class GameManager : MonoBehaviour
         int upgrade_select = x;
 
         if(upgrade_select == 0){
-            horsemovement.maxSpeed += 1;
+            horsemovement.maxSpeed += 3;
         }else if(upgrade_select == 1){
-            horsemovement.acceleration += 1;
+            horsemovement.acceleration += 2;
         }else if(upgrade_select == 2){
-            horsemovement.deceleration += 1;
+            horsemovement.deceleration += 2;
         }else if(upgrade_select == 3){
-            horsemovement.turnAcceleration += 10;
+            horsemovement.turnAcceleration += 50;
         }else if(upgrade_select == 4){
             horsemovement.maxTurnSpeed += 50;
         }
