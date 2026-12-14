@@ -34,6 +34,9 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/gameOver.unity
     m_guid: b30f553e8dce0456383e40c2d4ab0010
+  - m_enabled: 1
+    m_path: Assets/Scenes/expodump.unity
+    m_guid: 89eb8726effdbff4d863e72d739568fe
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
