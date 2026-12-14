@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class GameManager : MonoBehaviour
     public int loopNumber = 1;
     public static int totalScore = 0;
 
+    [SerializeField] private TMP_Text scoreText;
     [SerializeField] private GameObject goalPrefab;
 
     private GameObject currentGoal;
@@ -59,6 +61,8 @@ public class GameManager : MonoBehaviour
     {
         totalScore = 0;
         currentState = GameState.Pickup;
+
+        UpdateScoreUI();
 
         dialogueManager = FindFirstObjectByType<DialogueManager>();
 
@@ -241,6 +245,8 @@ public class GameManager : MonoBehaviour
             );
 
             totalScore += pointsEarned;
+
+            UpdateScoreUI();
 
             Debug.Log("Points Earned: " + pointsEarned);
             Debug.Log("Total Score: " + totalScore);
@@ -532,5 +538,16 @@ public class GameManager : MonoBehaviour
         }
 
         return currentGoal.transform;
+    }
+
+    private void UpdateScoreUI()
+    {
+        if (scoreText == null)
+        {
+            Debug.LogError("Score Text is not assigned!");
+            return;
+        }
+
+        scoreText.text = "Score: " + totalScore.ToString("N0");
     }
 }
