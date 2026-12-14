@@ -3541,19 +3541,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2332556987455380998, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 157.5053
+      value: 203.3734
       objectReference: {fileID: 0}
     - target: {fileID: 2332556987455380998, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 161.6
+      value: 205.9885
       objectReference: {fileID: 0}
     - target: {fileID: 2332556987455380998, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -466
+      value: -433.12604
       objectReference: {fileID: 0}
     - target: {fileID: 2332556987455380998, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 237.79999
+      value: 216.8
       objectReference: {fileID: 0}
     - target: {fileID: 2708495064035959877, guid: 8c31b7fe2368e4b268036b5f90380021, type: 3}
       propertyPath: m_fontAsset
