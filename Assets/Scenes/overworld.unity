@@ -18494,8 +18494,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164c13a46edef481195c82e5f4f68454, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerUI
-  gameManager: {fileID: 0}
-  timerText: {fileID: 0}
+  gameManager: {fileID: 2085601662}
+  timerText: {fileID: 1937740003}
 --- !u!1 &1942265351
 GameObject:
   m_ObjectHideFlags: 0
@@ -19739,9 +19739,21 @@ MonoBehaviour:
   u_button5: {fileID: 925316538}
   upgradeText: {fileID: 1463136963}
   unnamedCharacterName: Customer
-  unnamedPortrait: {fileID: 0}
-  unnamedDialogueLines: []
-  namedCharacters: []
+  unnamedPortrait: {fileID: -3248862983185506917, guid: 607d78cca7fd54818880e6ee315e18af, type: 3}
+  unnamedDialogueLines:
+  - Thank you for delivering my pizza!
+  - Thank you for delivering my pizza!
+  - I really appreciate your help!
+  namedCharacters:
+  - characterId: owner
+    characterName: Pizza Shop Owner
+    portrait: {fileID: 8707568999010899279, guid: 7e937baadb99d43e09cab731034787ca, type: 3}
+    beginning: Welcome back! We are getting more orders today.
+    middle: Business is growing! I really appreciate your hard work.
+    ending: You have been an amazing delivery driver. Thank you!
+    onStoryCompleted:
+      m_PersistentCalls:
+        m_Calls: []
   namedCharacterChance: 0.5
   incompleteStoryBonus: 0.2
 --- !u!4 &2064086270
@@ -20176,6 +20188,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2085601662 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 71163866799521116, guid: c2cb96bfcd494424a9a4b7714001f798, type: 3}
+  m_PrefabInstance: {fileID: 1051171243}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52ca39bb5330e044bbcd341fe0d1a1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
 --- !u!1 &2087507849
 GameObject:
   m_ObjectHideFlags: 0

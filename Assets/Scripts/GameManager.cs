@@ -36,6 +36,9 @@ public class GameManager : MonoBehaviour
     private bool skipPickupTimer = false;
 
     private DialogueManager dialogueManager;
+
+    [Header("Warning UI")]
+    public GameObject warningPanel;
     public int upgrade_num = 6;
 
     public Transform[] cityPizzas;
@@ -60,6 +63,11 @@ public class GameManager : MonoBehaviour
         dialogueManager = FindFirstObjectByType<DialogueManager>();
 
         dialogueManager.Upgrade_System_Off();
+
+        if (warningPanel != null)
+        {
+            warningPanel.SetActive(false);
+        }
 
         Debug.Log("Loop: " + loopNumber);
         Debug.Log("Current State: " + currentState);
@@ -146,6 +154,7 @@ public class GameManager : MonoBehaviour
     }
 
 
+
     void HandleFailure()
     {
         failureCount++;
@@ -154,17 +163,23 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log("Warning! Delivery failed.");
 
+            timerActive = false;
+
             if (currentGoal != null)
             {
                 Destroy(currentGoal);
+                currentGoal = null;
             }
 
-            skipPickupTimer = true;
-            loopNumber++;
-
-            currentState = GameState.Pickup;
-
-            SpawnGoal();
+            // Show the second-chance popup
+            if (warningPanel != null)
+            {
+                warningPanel.SetActive(true);
+            }
+            else
+            {
+                Debug.LogError("Warning Panel is not assigned!");
+            }
         }
         else
         {
@@ -176,11 +191,31 @@ public class GameManager : MonoBehaviour
             if (currentGoal != null)
             {
                 Destroy(currentGoal);
+                currentGoal = null;
             }
 
             SceneManager.LoadScene("gameOver");
         }
     }
+
+    public void ContinueAfterWarning()
+    {
+        if (warningPanel != null)
+        {
+            warningPanel.SetActive(false);
+        }
+
+        skipPickupTimer = true;
+        loopNumber++;
+
+        currentState = GameState.Pickup;
+
+        Debug.Log("Second chance! Starting new pickup.");
+        Debug.Log("Loop: " + loopNumber);
+
+        SpawnGoal();
+    }
+
 
 
     public void NextState()
@@ -238,16 +273,12 @@ public class GameManager : MonoBehaviour
 
             currentState = GameState.Upgrade;
 
-            NextState();
+            dialogueManager.Upgrade_System_On();
         }
 
         else if (currentState == GameState.Upgrade)
         {
             Debug.Log("upgrading");
-
-            dialogueManager.Upgrade_System_On();
-
-            Debug.Log("update over!");
 
             loopNumber++;
 
