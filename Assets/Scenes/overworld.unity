@@ -15153,7 +15153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 200, y: -100}
+  m_AnchoredPosition: {x: 133.9, y: -644.9}
   m_SizeDelta: {x: 250, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1382124338
@@ -22521,7 +22521,6 @@ MonoBehaviour:
   u_button4: {fileID: 934552986}
   u_button5: {fileID: 925316538}
   upgradeText: {fileID: 1463136963}
-  resume: {fileID: 0}
   unnamedCharacterName: Customer
   unnamedPortrait: {fileID: -6076622851665526471, guid: f34e992cf8ce91642bef5ad5543697a8, type: 3}
   unnamedDialogueLines:
