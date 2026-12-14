@@ -40,6 +40,7 @@ public class DialogueManager : MonoBehaviour
     public GameObject u_button4;    
     public GameObject u_button5;
     public TMP_Text upgradeText;
+    public GameObject resume;
 
     [Header("Unnamed Characters")]
     public string unnamedCharacterName = "Customer";
