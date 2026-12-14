@@ -5,6 +5,10 @@ public class SceneNavigation : MonoBehaviour
 {
     public void PlayGame()
     {
+        SceneManager.LoadScene("expodump");
+    }
+
+    public void Map(){
         SceneManager.LoadScene("overworld");
     }
 
