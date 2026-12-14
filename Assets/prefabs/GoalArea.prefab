@@ -152,3 +152,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8cfca6966ca4864aab85f4e7c2c541c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoalArea
+  goalState: 0

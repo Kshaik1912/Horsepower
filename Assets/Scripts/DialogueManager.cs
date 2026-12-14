@@ -77,6 +77,10 @@ public class DialogueManager : MonoBehaviour
 
     public void Upgrade_System(int x){
         Upgrade_System_Off();
+
+        if (gameplayPanel != null)
+            gameplayPanel.SetActive(true);
+
         gameManager.UpgradeSelect(x);
         gameManager.NextState();
     }
@@ -258,4 +262,25 @@ public class DialogueManager : MonoBehaviour
             Debug.LogError("GameManager not found!");
         }
     }
+
+
+    public void ReturnToGameplay()
+    {
+        // Hide dialogue UI
+        if (dialoguePanel != null)
+            dialoguePanel.SetActive(false);
+
+        // Hide upgrade UI
+        Upgrade_System_Off();
+
+        // Show gameplay UI
+        if (gameplayPanel != null)
+            gameplayPanel.SetActive(true);
+
+        dialogueActive = false;
+        activeCharacter = null;
+
+        Debug.Log("Returned to Gameplay UI.");
+    }
+
 }

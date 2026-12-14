@@ -11,19 +11,25 @@ public class GoalArea : MonoBehaviour
         if (completed)
             return;
 
-        if (other.GetComponent<HorseMovement>() != null)
+        // Check HorseMovement on this object or its parent
+        HorseMovement horse =
+            other.GetComponentInParent<HorseMovement>();
+
+        if (horse == null)
+            return;
+
+        GameManager gameManager =
+            FindFirstObjectByType<GameManager>();
+
+        if (gameManager == null)
+            return;
+
+        Debug.Log("Horse touched GoalArea: " + goalState);
+
+        if (gameManager.currentState == goalState)
         {
-            GameManager gameManager =
-                FindFirstObjectByType<GameManager>();
-
-            if (gameManager == null)
-                return;
-
-            if (gameManager.currentState == goalState)
-            {
-                completed = true;
-                gameManager.NextState();
-            }
+            completed = true;
+            gameManager.NextState();
         }
     }
 }
