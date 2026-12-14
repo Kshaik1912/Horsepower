@@ -560,8 +560,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.097843915, y: 0.45270735}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 696.98, y: 15.512}
-  m_SizeDelta: {x: -227.9502, y: 164.1266}
+  m_AnchoredPosition: {x: 437.7, y: -102}
+  m_SizeDelta: {x: -108.8595, y: 164.1266}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &418694892
 MonoBehaviour:
@@ -776,8 +776,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.33410645, y: 123}
-  m_SizeDelta: {x: -525.5716, y: -391.4972}
+  m_AnchoredPosition: {x: -3.7999878, y: 101.8}
+  m_SizeDelta: {x: -160.9134, y: -227.1702}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1451328954
 MonoBehaviour:
@@ -851,8 +851,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -453, y: -1.9961}
-  m_SizeDelta: {x: 100, y: 242.1188}
+  m_AnchoredPosition: {x: -258.01797, y: -115.51589}
+  m_SizeDelta: {x: 70.9641, y: 201.287}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1462539955
 MonoBehaviour:
@@ -1092,7 +1092,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -1112,7 +1112,7 @@ Canvas:
   m_GameObject: {fileID: 1880301160}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
