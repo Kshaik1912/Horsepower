@@ -200,22 +200,23 @@ public class GameManager : MonoBehaviour
 
     public void ContinueAfterWarning()
     {
+        Debug.Log("Continue button clicked!");
+
         if (warningPanel != null)
-        {
             warningPanel.SetActive(false);
-        }
+
+        if (dialogueManager != null)
+            dialogueManager.ReturnToGameplay();
 
         skipPickupTimer = true;
         loopNumber++;
-
         currentState = GameState.Pickup;
 
-        Debug.Log("Second chance! Starting new pickup.");
         Debug.Log("Loop: " + loopNumber);
+        Debug.Log("Current State: " + currentState);
 
         SpawnGoal();
     }
-
 
 
     public void NextState()
@@ -292,6 +293,7 @@ public class GameManager : MonoBehaviour
 
     void SpawnGoal()
     {
+        Debug.Log("SpawnGoal called! State: " + currentState);
         Vector3 position;
 
         if (currentState == GameState.Pickup)
@@ -309,6 +311,9 @@ public class GameManager : MonoBehaviour
             position,
             Quaternion.identity
         );
+
+        Debug.Log("New goal spawned at: " + position);
+        Debug.Log("Current Goal: " + currentGoal);
 
         // Assign the correct goal state
         GoalArea goalArea = currentGoal.GetComponent<GoalArea>();
